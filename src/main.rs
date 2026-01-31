@@ -1,35 +1,31 @@
 #[derive(Debug)]
-struct Rectangle {
-    width: u32,
-    height: u32,
+enum IPAddrkind {
+    V4,
+    V6,
+    V8,
+    V10
 }
-
-impl Rectangle {
-    fn area(&self) -> u32 {
-        self.width * self.height
-    }
-    fn ishold(&self, other: &Rectangle) -> bool {
-        self.width > other.width && self.height > other.height
-    }
-    fn square(size: u32) -> Rectangle {
-        Rectangle {
-            width: size,
-            height: size,
-        }
+impl IPAddrkind {
+    fn connect(&self) {
+        println!("Connecting to {:?}...", self);
     }
 }
 fn main() {
-    let rec1 = Rectangle {
-        width: 25,
-        height: 1,
+    let four = IPAddrkind::V4;
+    let six = IPAddrkind::V6;
+    let ten = IPAddrkind::V10;
+
+    let res = match ten {
+        IPAddrkind::V4 => 1,
+        IPAddrkind::V6 => 2,
+        _ => 3
     };
-    let rec2 = Rectangle {
-        width: 2,
-        height: 3,
-    };
-    let rec3 = Rectangle::square(32);
-    println!("{}", rec1.area());
-    println!("{}", rec1.ishold(&rec2));
-    println!("{:#?}", rec1);
-    println!("{:#?}", rec3);
+    four.connect();
+    six.connect();
+    println!("{}", res);
+
+    let x = 12u8;
+    let y: Option<u8> = Some(3);
+    let s = x + y.unwrap();
+    println!("{}+{}=={}",x,y.unwrap(),s);
 }
