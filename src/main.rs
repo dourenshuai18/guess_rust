@@ -1,14 +1,15 @@
-#[derive(Debug)]
-enum SheetCell {
-    Int(i32),
-    Float(f64),
-    Text(String),
-}
 fn main() {
-    let row = vec![
-        SheetCell::Int(3),
-        SheetCell::Float(3.14),
-        SheetCell::Text(String::from("PI"))
-    ];
-    println!("{:#?}",row);
+
+    let s1 = String::from("尼");
+    let s2 = String::from("好");
+    let s3= String::from("啊");
+    let s = format!("{}-{}-{}",s1,s2,s3);
+
+    println!("{}",&s[0..3]);
+    for b in s.bytes() {
+        println!("{}",b);
+    }
+    for c in s.chars() {
+        println!("{}",c);
+    }
 }
