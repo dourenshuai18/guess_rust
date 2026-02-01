@@ -1,15 +1,20 @@
+use std::collections::HashMap;
+
 fn main() {
+    let mut dict = HashMap::new();
+    let mut dict1: HashMap<&str, i32> = HashMap::new();
 
-    let s1 = String::from("尼");
-    let s2 = String::from("好");
-    let s3= String::from("啊");
-    let s = format!("{}-{}-{}",s1,s2,s3);
+    
+    dict1.insert("张三", 13);
+    dict1.insert("李四", 90);
 
-    println!("{}",&s[0..3]);
-    for b in s.bytes() {
-        println!("{}",b);
+    dict.insert("name", dict1);
+    for (k,v) in &dict {
+        println!("{}:",k);
+        for (k1,v1) in v {
+            println!("  {{{}:{}}}",k1,v1);
+
+        }
     }
-    for c in s.chars() {
-        println!("{}",c);
-    }
+
 }
